@@ -1,0 +1,15 @@
+{
+  "name": "hamartech-2027-site",
+  "version": "1.4.3",
+  "private": true,
+  "description": "HamarTech 2027 KattaHotell site with MariaDB registration, password-protected admin dashboard and temporary chatbot control",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mariadb": "^3.5.2"
+  }
+}

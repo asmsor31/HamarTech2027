@@ -1,0 +1,13 @@
+HAMARTECH 2027 — v1.4.3 KATTAHOTELL
+
+Innhold:
+- index.html, program.html, partnere.html, pamelding.html, admin.html: nettsidens sider
+- app.js: Node.js-server og API-er (startes med npm start)
+- admin.js: innlogging, påmeldingssøk og chatbotkontroll på admin-siden
+- styles.css, language.js: design, språkbytte og påmeldingsskjema
+- chatbot.js, chatbot.config.js: chatbot
+- assets/: bilder og logoer
+- database/schema.sql: SQL-oppsett for påmeldingstabellen
+- LES_MEG_KATTAHOTELL.txt og ADMIN_KATTAHOTELL.txt: oppsett og feilsøking for KattaHotell og admin
+
+Nytt i v1.4.3: Passordbeskyttet adminside med søk i påmeldinger og midlertidig av/på-kontroll for KI-chatbotten. Se ADMIN_KATTAHOTELL.txt for passordoppsett. Bruk kun oppdiktede testopplysninger i denne fiktive skoleprosjektdemonstrasjonen.

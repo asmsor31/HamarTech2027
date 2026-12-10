@@ -1,0 +1,94 @@
+HAMARTECH 2027 — v1.4.3 FOR KATTAHOTELL
+
+NYTT I v1.4.2
+- Påmeldingssiden har valg for fredagskonkurransen. Når konkurransen velges, blir fredag automatisk valgt.
+- Skjemaet sender data til Node.js-endepunktet /api/register.
+- Påmeldinger lagres automatisk i MariaDB når databasekoblingen er konfigurert.
+- REGISTRATION_ENABLED=false kan brukes til å sette lagringen midlertidig på pause. Standard er på når databasen er konfigurert.
+
+DEMONSTRASJON
+HamarTech 2027 er et fiktivt skoleprosjekt. Bruk kun oppdiktede testopplysninger i demonstrasjonen, ikke ekte navn eller kontaktinformasjon. Påmeldingstabellen lagrer navn, e-post, valgte dager, konkurransevalg og tidspunkt. E-post er unik, så bruk en ny testadresse for hver separate testpåmelding.
+
+LAST OPP
+1. Pakk ut ZIP-filen.
+2. Last opp innholdet direkte til public_html. app.js, package.json, HTML/CSS/JS, assets/ og database/ skal ligge direkte under public_html.
+3. Node.js-appens startfil er app.js. Startkommandoen er npm start.
+4. Restart appen fra KattaHotell-portalen.
+
+OPPRETT TABELLEN I KATTAHOTELL
+1. Logg inn på portal.katta-it.no.
+2. Gå til Mine domener -> Behandle -> Database. Der finner du database-server, databasenavn, brukernavn og passord.
+3. Åpne phpMyAdmin fra KattaHotell-portalen.
+4. Velg databasen som hører til domenet ditt.
+5. Velg Importer og last opp database/schema.sql fra denne pakken, eller kopier filinnholdet i SQL-fanen og velg Utfør.
+6. Kontroller at tabellen registrations er opprettet.
+
+INSTALLER NODE.JS-DRIVER
+Koble til via SSH, gå til public_html og kjør:
+
+  npm install
+
+Dette installerer MariaDB-driveren som står i package.json. Hvis du ikke har SSH-tilgang, be IT-lærer/KattaHotell-ansvarlig om hjelp til å installere avhengigheten.
+
+DATABASEINNSTILLINGER
+Sett disse som private miljøvariabler for Node.js/PM2-prosessen. Verdiene finnes under Database i KattaHotell-portalen. Ikke legg passord i HTML, frontend-JavaScript eller offentlige konfigurasjonsfiler:
+
+  DB_HOST       = database-server fra KattaHotell-portalen
+  DB_PORT       = 3306 (bruk porten portalen oppgir hvis en annen)
+  DB_NAME       = databasenavn fra portalen
+  DB_USER       = databasebrukernavn fra portalen
+  DB_PASSWORD   = databasepassord fra portalen
+
+AKTIVERING
+Når de fire nødvendige DB-variablene (DB_HOST, DB_NAME, DB_USER og DB_PASSWORD) er satt og npm install er kjørt, start/restart Node.js-appen. DB_PORT er valgfri og bruker standardport 3306 hvis den ikke er satt. Påmeldingslagringen aktiveres automatisk. Du trenger IKKE å sette REGISTRATION_PRIVACY_APPROVED eller REGISTRATION_ENABLED=true.
+
+For å slå av lagringen midlertidig kan du sette:
+  REGISTRATION_ENABLED=false
+
+Fjern variabelen eller sett den til true for å aktivere lagringen igjen.
+
+TEST
+1. Åpne https://DITT-DOMENE.NO/api/health.
+2. /api/health tester databasen. Når alt fungerer, skal svaret ha:
+
+   {
+     "status": "ok",
+     "registrationEnabled": true,
+     "registrationDatabase": "connected",
+     "registrationError": null,
+     "missingDatabaseSettings": []
+   }
+
+3. Hvis registrationEnabled er false, les registrationDatabase og registrationError i samme svar. De vanligste verdiene er:
+   - missing_configuration / REGISTRATION_CONFIG_MISSING: en eller flere av DB_HOST, DB_NAME, DB_USER eller DB_PASSWORD mangler.
+   - driver_missing / REGISTRATION_DRIVER_MISSING: kjør npm install fra public_html via SSH, og restart Node.js-appen.
+   - table_missing / REGISTRATION_TABLE_MISSING: opprett tabellen registrations med SQL-koden i database/schema.sql.
+   - access_denied / REGISTRATION_DB_ACCESS_DENIED: kontroller DB_USER og DB_PASSWORD.
+   - database_not_found / REGISTRATION_DB_NOT_FOUND: kontroller DB_NAME.
+   - connection_failed / REGISTRATION_DB_CONNECTION_FAILED: kontroller DB_HOST og DB_PORT mot verdiene som står i KattaHotell-portalen.
+   - schema_mismatch / REGISTRATION_SCHEMA_MISMATCH: tabellen mangler en eller flere kolonner; kontroller SQL-oppsettet.
+4. Send inn en testpåmelding med oppdiktet navn og en test-e-postadresse.
+5. Åpne phpMyAdmin -> registrations -> Bla gjennom. Testoppføringen skal vises der.
+6. Bruk en ny test-e-postadresse neste gang, siden e-post er unik.
+
+HVA LAGRES?
+- Navn
+- E-postadresse
+- Valgte arrangementsdager
+- Om deltakeren vil delta i fredagskonkurransen
+- Tidspunktet påmeldingen ble lagret
+
+IP-adresser lagres ikke i tabellen. Det er ingen offentlig deltakerliste eller offentlig adminside.
+
+CHATBOT
+Chatboten er beholdt. OPENAI_API_KEY skal fortsatt være en privat miljøvariabel.
+
+
+ADMIN-SIDE I v1.4.3
+- Åpne /admin.html. Siden krever passord fra den private miljøvariabelen ADMIN_PASSWORD (minst 12 tegn).
+- Sett ADMIN_PASSWORD i KattaHotell Node.js-/PM2-miljøet og restart appen. Ikke legg det i filer.
+- Etter innlogging kan du søke i registrations-tabellen og midlertidig slå chatbotten av/på.
+- Chatbot-bryteren nullstilles til standard ved Node.js-restart.
+- Se ADMIN_KATTAHOTELL.txt for full veiledning.
+
+- På HTTPS kan COOKIE_SECURE=true settes som privat miljøvariabel for å kreve Secure på admin-cookie.

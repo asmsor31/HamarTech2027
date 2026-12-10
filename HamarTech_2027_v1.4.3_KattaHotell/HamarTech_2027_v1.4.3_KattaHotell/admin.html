@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administrasjon for HamarTech 2027 skoleprosjektet.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#143327">
+  <title>HamarTech 2027 — Admin</title>
+  <link href="assets/favicon.png" rel="icon" type="image/png">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Hopp til innhold</a>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a aria-label="HamarTech 2027 – hjem" class="brand" href="index.html">
+        <img alt="" class="brand-logo" src="assets/logo-color.png">
+        <span class="brand-wordmark"><span class="brand-name">HAMARTECH</span><span class="brand-year">2027</span></span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Hovedmeny" class="nav-links">
+          <a href="index.html">Hjem</a>
+          <a href="program.html">Program</a>
+          <a href="pamelding.html">Påmelding</a>
+        </nav>
+        <span class="admin-nav-label">ADMIN / 01</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">HAMARTECH / ADMINISTRASJON</p>
+          <h1 class="display">Administrer deltakerne.</h1>
+          <p class="page-hero-copy">Se påmeldinger, søk etter testdeltakere og styr om KI-chatbotten skal være tilgjengelig.</p>
+          <div class="page-hero-meta"><span class="meta-chip">Passordbeskyttet område</span><span class="meta-chip">Skoleprosjekt / 2027</span></div>
+        </div>
+        <img alt="" aria-hidden="true" class="page-hero-mark" src="assets/logo-dark.png">
+      </div>
+    </section>
+
+    <section class="section admin-section">
+      <div class="container admin-container">
+        <section class="admin-login-card" id="admin-login-panel" aria-labelledby="admin-login-title" hidden>
+          <div class="admin-card-kicker">HAMARTECH / SECURE ACCESS</div>
+          <h2 id="admin-login-title">Logg inn som administrator.</h2>
+          <p>Oppgi administratorpassordet for å se påmeldinger og endre chatbot-tilgangen.</p>
+          <form id="admin-login-form" class="admin-login-form">
+            <label class="form-field" for="admin-password"><span>Administratorpassord</span><input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+            <button class="button" type="submit" id="admin-login-submit">Logg inn <span class="button-arrow" aria-hidden="true">↗</span></button>
+          </form>
+          <p class="admin-message" id="admin-login-message" role="status" aria-live="polite" hidden></p>
+          <p class="admin-security-note">Passordet kontrolleres på serveren. Ikke del det med andre eller legg det i nettsidens filer.</p>
+        </section>
+
+        <section id="admin-dashboard" hidden>
+          <div class="admin-toolbar">
+            <div><p class="eyebrow">OVERSIKT / ADMIN</p><h2 class="admin-section-title">Kontrollpanel</h2></div>
+            <button class="button button-dark admin-logout" id="admin-logout" type="button">Logg ut</button>
+          </div>
+          <div class="admin-stats" aria-live="polite">
+            <article class="admin-stat-card"><span>Påmeldinger</span><strong id="admin-total">–</strong><small>Registrerte oppføringer</small></article>
+            <article class="admin-stat-card"><span>Fredagskonkurransen</span><strong id="admin-competition-total">–</strong><small>Ønsker å delta</small></article>
+            <article class="admin-stat-card"><span>Database</span><strong id="admin-database-state">Sjekker …</strong><small id="admin-database-detail">Koblingsstatus</small></article>
+          </div>
+
+          <section class="admin-panel" aria-labelledby="admin-chatbot-title">
+            <div class="admin-panel-heading"><div><p class="admin-card-kicker">SYSTEM / KI</p><h3 id="admin-chatbot-title">KI-chatbot</h3><p>Styr om chatbotten skal kunne motta nye meldinger fra besøkende.</p></div><span class="admin-state-pill" id="admin-chatbot-state">Sjekker …</span></div>
+            <div class="admin-control-row"><div><strong id="admin-chatbot-description">Kontrollerer status …</strong><small>Dette er en midlertidig bryter. Ved omstart av Node.js settes chatbotten tilbake til standardinnstillingen.</small></div><button class="button" type="button" id="admin-chatbot-toggle" disabled>Endre tilgang</button></div>
+            <p class="admin-message" id="admin-chatbot-message" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="admin-registrations-title">
+            <div class="admin-panel-heading admin-search-heading"><div><p class="admin-card-kicker">DATABASE / REGISTRATIONS</p><h3 id="admin-registrations-title">Påmeldte personer</h3><p>Søk etter navn eller e-postadresse i registreringene.</p></div>
+              <form class="admin-search-form" id="admin-search-form"><label class="visually-hidden" for="admin-search">Søk i påmeldinger</label><input id="admin-search" type="search" maxlength="100" placeholder="Søk etter navn eller e-post"><button class="button button-dark" type="submit">Søk</button></form>
+            </div>
+            <div class="admin-list-summary"><span id="admin-results-label">Laster påmeldinger …</span><button class="admin-text-button" id="admin-refresh" type="button">Oppdater liste ↻</button></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Navn</th><th>E-post</th><th>Dager</th><th>Konkurranse</th><th>Registrert</th></tr></thead>
+                <tbody id="admin-registration-rows"><tr><td colspan="5" class="admin-empty">Laster …</td></tr></tbody>
+              </table>
+            </div>
+            <p class="admin-message" id="admin-list-message" role="status" aria-live="polite" hidden></p>
+            <p class="admin-security-note">Listen er bare tilgjengelig etter administratorinnlogging. Bruk oppdiktede testopplysninger i dette skoleprosjektet.</p>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-main">
+      <a aria-label="HamarTech 2027 – hjem" class="brand footer-brand" href="index.html"><img alt="" class="brand-logo" src="assets/logo-dark.png"><span class="brand-wordmark"><span class="brand-name">HAMARTECH</span><span class="brand-year">2027</span></span></a>
+      <p class="footer-note">Administrasjon for HamarTech 2027.</p>
+      <nav aria-label="Bunnmeny" class="footer-links"><a href="index.html">Hjem</a><a href="program.html">Program</a><a href="pamelding.html">Påmelding</a></nav>
+    </div><div class="footer-bottom"><a href="#top">Til toppen ↑</a></div><p class="footer-disclaimer">HamarTech 2027 er et fiktivt skoleprosjekt og ikke et faktisk arrangement.</p></div>
+  </footer>
+  <script src="admin.js" defer></script>
+</body>
+</html>
